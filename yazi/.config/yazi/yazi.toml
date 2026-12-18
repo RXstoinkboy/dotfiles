@@ -1,0 +1,14 @@
+[mgr]
+show_hidden = true
+
+[opener]
+code = [{ run = 'code %s', orphan = true, desc = "VS Code" }]
+nvim = [{ run = 'nvim %s', block = true, desc = "Neovim" }]
+nvim_dir = [{ run = 'cd %s && nvim .', block = true, desc = "Neovim (as project)" }]
+bat = [{ run = 'bat --paging=always %s', block = true, desc = "bat" }]
+
+[open]
+prepend_rules = [
+  { url = "*/", use = ["nvim_dir"] },
+  { mime = "text/*", use = ["nvim", "code", "bat", "edit"] },
+]
